@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE NEXT MAGAZINE</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: #f8f5f2; /* Creamy paper color */
+            color: #1c1c1c;
+        }
+        h1, h2, h3, .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        /* Typography styling for magazine feel */
+        .drop-cap::first-letter {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            line-height: 0.8;
+            float: left;
+            margin-right: 0.5rem;
+            color: #be185d; /* Pink-700 */
+            font-weight: bold;
+        }
+        
+        .quote-box {
+            border-left: 4px solid #be185d;
+            padding-left: 1rem;
+            margin: 1.5rem 0;
+            font-style: italic;
+            color: #555;
+        }
+
+        /* Image styling */
+        .magazine-img {
+            width: 100%;
+            height: auto;
+            display: block;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        /* Section dividers */
+        .divider {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            margin: 2rem 0;
+            color: #999;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        .divider::before, .divider::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid #ddd;
+        }
+        .divider:not(:empty)::before { margin-right: .5em; }
+        .divider:not(:empty)::after { margin-left: .5em; }
+
+        /* Floating Action Button for Navigation */
+        .fab {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #be185d;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(190, 24, 93, 0.4);
+            z-index: 100;
+        }
+
+        /* Reading progress bar */
+        .progress-container {
+            position: fixed;
+            top: 0;
+            z-index: 101;
+            width: 100%;
+            height: 4px;
+            background: transparent;
+        }
+        .progress-bar {
+            height: 4px;
+            background: #be185d;
+            width: 0%;
+        }
+        
+        /* Horoscope Grid */
+        .horoscope-card {
+            background: white;
+            padding: 15px;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            transition: transform 0.2s;
+        }
+        .horoscope-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Progress Bar -->
+    <div class="progress-container">
+        <div class="progress-bar" id="myBar"></div>
+    </div>
+
+    <!-- Cover Section -->
+    <section class="relative h-screen w-full flex flex-col justify-end pb-10 px-6 overflow-hidden bg-black">
+        <img src="https://i.imgur.com/3XFNLBJ.jpeg" class="absolute inset-0 w-full h-full object-cover opacity-70" alt="Cover">
+        <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+        
+        <div class="relative z-10 text-white text-center">
+            <div class="text-xs font-bold tracking-[0.3em] mb-2 uppercase text-pink-500">Выпуск №3</div>
+            <h1 class="text-6xl font-black font-serif leading-none mb-2">THE NEXT</h1>
+            <p class="text-lg font-light italic mb-6 opacity-90">Журнал для тех, кто выжил в чате</p>
+            
+            <div class="bg-white/10 backdrop-blur-md p-4 rounded-lg border border-white/20 text-left mb-4">
+                <div class="text-xs text-pink-400 font-bold uppercase mb-1">Главная тема</div>
+                <h2 class="text-2xl font-serif font-bold leading-tight">Брачные игры Рыся и Лисы: Кто кого переиграл?</h2>
+            </div>
+            
+            <div class="flex justify-between text-xs text-gray-400 uppercase tracking-wider mt-4 border-t border-gray-700 pt-4">
+                <span>Пятница</span>
+                <span>Цена: 10 ирисок</span>
+            </div>
+            
+            <div class="animate-bounce mt-8">
+                <i class="fas fa-chevron-down text-2xl"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- ARTICLE 1: SASHA & MAXIM -->
+    <article class="px-5 py-10 bg-white">
+        <span class="text-pink-600 text-xs font-bold tracking-widest uppercase">Психология отношений</span>
+        <h2 class="text-4xl font-serif font-bold text-gray-900 mt-2 mb-4 leading-tight">50 Оттенков Карт</h2>
+        
+        <div class="flex items-center gap-3 mb-6 border-b pb-4">
+            <div class="w-10 h-10 rounded-full bg-gray-200 overflow-hidden">
+                <img src="https://i.imgur.com/CSHF5kb.jpeg" class="w-full h-full object-cover">
+            </div>
+            <div class="text-xs text-gray-500">
+                <span class="block font-bold text-gray-900">Автор: Аноним</span>
+                <span>5 минут чтения</span>
+            </div>
+        </div>
+
+        <p class="drop-cap text-lg leading-relaxed text-gray-700 mb-6">
+            В их доме всегда тихо. Слишком тихо для места, где хранятся плети. Саша, известная как "Лиса" (37 лет, душа компании и ночной кошмар игроков в покер), сидит за столом. Напротив — Максим.
+        </p>
+
+        <img src="https://i.imgur.com/4ZCFjV2.jpeg" class="magazine-img rounded-lg mb-2" alt="Максим">
+        <p class="text-xs text-gray-500 text-center italic mb-6">Максим демонстрирует свои знаменитые ловкие пальцы</p>
+
+        <div class="quote-box">
+            "Если он проиграет партию, я заберу его ириски. Если выиграет — он заберет меня. Это честная сделка." — Саша Лиса.
+        </div>
+
+        <p class="text-gray-700 leading-relaxed mb-4">
+            Максим не спорит. Его суперсила — ловкие пальцы — позволяет ему не только виртуозно тасовать колоду, но и развязывать самые сложные узлы, в которые завязывает их брак жизнь (и Саша). Биологи в шоке: это единственный задокументированный случай, когда Рысь и Лиса создали прочный союз, основанный на взаимном троллинге и азартных играх.
+        </p>
+        
+        <div class="bg-gray-100 p-4 rounded text-sm mt-4">
+            <strong>Вердикт редакции:</strong> Идеальная пара. Не подходите к ним с картами.
+        </div>
+    </article>
+
+    <div class="divider">Реклама</div>
+    
+    <!-- AD BLOCK -->
+    <div class="bg-black text-white p-8 text-center mx-4 rounded-xl relative overflow-hidden group cursor-pointer">
+        <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-red-500 to-pink-500"></div>
+        <h3 class="text-2xl font-serif font-bold mb-2 group-hover:text-pink-500 transition">КРАСНЫЕ ТРУСЫ</h3>
+        <p class="text-sm text-gray-400 mb-4">Теперь и в кредит за ириски!</p>
+        <button class="border border-white px-6 py-2 text-xs font-bold hover:bg-white hover:text-black transition">КУПИТЬ СЕЙЧАС</button>
+    </div>
+
+    <div class="divider">Бизнес</div>
+
+    <!-- ARTICLE 2: KSUSHA -->
+    <article class="px-5 py-4">
+        <h2 class="text-3xl font-serif font-bold text-gray-900 mb-4 leading-tight">Забыла поесть, но заработала миллион</h2>
+        
+        <div class="relative float-right w-1/2 ml-4 mb-4">
+            <img src="https://i.imgur.com/QlO7umi.jpeg" class="rounded-lg shadow-lg" alt="Ксюша">
+            <div class="absolute -bottom-2 -right-2 bg-red-600 text-white text-xs font-bold px-2 py-1 rotate-3">CEO года</div>
+        </div>
+
+        <p class="text-gray-700 leading-relaxed mb-4">
+            <strong>Ксюша</strong> — феномен нашего чата. Она работает с детьми, что уже делает её святой, но её настоящий талант раскрылся в продажах.
+        </p>
+        <p class="text-gray-700 leading-relaxed mb-4">
+            "Я просто рыдала и кричала," — признается бизнес-леди в эксклюзивном интервью, поедая свой первый бутерброд за три дня. — "А потом поняла: красные трусы нужны всем. Это символ. Это флаг."
+        </p>
+        <p class="text-gray-700 leading-relaxed">
+            Сейчас она очень красивая и очень занятая. Акции её компании растут каждый раз, когда она забывает поужинать.
+        </p>
+        <div class="clear-both"></div>
+    </article>
+
+    <div class="divider">Расследование</div>
+
+    <!-- ARTICLE 3: LENA & DIMKA -->
+    <article class="px-5 py-6 bg-gray-900 text-gray-300">
+        <span class="bg-yellow-500 text-black text-xs font-bold px-2 py-1 mb-3 inline-block">СКАНДАЛЫ</span>
+        <h2 class="text-3xl font-serif font-bold text-white mb-6">Тайны Ванной и Кошелек Чата</h2>
+
+        <div class="grid grid-cols-2 gap-4 mb-6">
+            <div class="text-center">
+                <img src="https://i.imgur.com/IUC9CJo.jpeg" class="w-full h-32 object-cover rounded-lg mb-2 opacity-80">
+                <h4 class="font-bold text-white">ЛЕНА</h4>
+                <p class="text-xs">Доцент, 37</p>
+            </div>
+            <div class="text-center">
+                <img src="https://i.imgur.com/6KsiJme.jpeg" class="w-full h-32 object-cover rounded-lg mb-2 opacity-80">
+                <h4 class="font-bold text-white">ДИМКА</h4>
+                <p class="text-xs">Богач, 31</p>
+            </div>
+        </div>
+
+        <h3 class="text-xl font-bold text-white mb-2">Дело №1: Лена в ванной</h3>
+        <p class="text-sm leading-relaxed mb-4">
+            Лена, уважаемый доцент, манипулирующая наградами, была замечена в ванной с основателем журнала. На наши вопросы она ответила лишь: <em>"Я люблю душу больше, чем внешность"</em>. Что это значило? Была ли в ванной душа? Или только пена? Мы продолжаем следить.
+        </p>
+
+        <h3 class="text-xl font-bold text-white mb-2 text-yellow-400">Дело №2: Золотой Брак</h3>
+        <p class="text-sm leading-relaxed mb-4">
+            Димка. 31 год. Обаятельный. Слишком богатый. Он купил "самый дорогой брак" за 10,000 ирисок. Аналитики в недоумении: зачем платить ирисками, когда можно платить обаянием?
+        </p>
+
+        <div class="border border-gray-700 p-4 rounded text-center mt-6">
+            <p class="text-xs uppercase tracking-widest text-gray-500 mb-2">Интерактив</p>
+            <button onclick="likeArticle(this)" class="text-4xl text-gray-600 hover:text-red-500 transition transform hover:scale-110 active:scale-90">
+                <i class="fas fa-heart"></i>
+            </button>
+            <p class="text-xs mt-2 text-gray-400">Лайкни, если хочешь ирисок от Димки</p>
+        </div>
+    </article>
+
+    <div class="divider">Астрология</div>
+
+    <!-- HOROSCOPE SECTION -->
+    <section class="px-5 py-6 bg-[#fdfbf7]">
+        <h2 class="text-3xl font-serif font-bold text-center text-gray-800 mb-2">Гороскоп на Выходные</h2>
+        <p class="text-center text-gray-500 text-xs mb-6 uppercase tracking-wide">Рекомендации от звезд и админов</p>
+
+        <div class="grid grid-cols-2 gap-3 text-xs">
+            
+            <!-- Овен -->
+            <div class="horoscope-card">
+                <div class="text-pink-600 text-xl mb-1"><i class="fas fa-fire"></i></div>
+                <h4 class="font-bold uppercase mb-1">Овен</h4>
+                <p class="text-gray-600">Не спорьте с Лисой в картах. Вас разденут до носков за 5 минут.</p>
+            </div>
+
+            <!-- Телец -->
+            <div class="horoscope-card">
+                <div class="text-green-600 text-xl mb-1"><i class="fas fa-coins"></i></div>
+                <h4 class="font-bold uppercase mb-1">Телец</h4>
+                <p class="text-gray-600">Удачный день для инвестиций в красные трусы Ксюши. Прибыль неизбежна.</p>
+            </div>
+
+            <!-- Близнецы -->
+            <div class="horoscope-card">
+                <div class="text-blue-500 text-xl mb-1"><i class="fas fa-mask"></i></div>
+                <h4 class="font-bold uppercase mb-1">Близнецы</h4>
+                <p class="text-gray-600">Сегодня вы как Лена: то строгий доцент, то загадка в ванной.</p>
+            </div>
+
+            <!-- Рак -->
+            <div class="horoscope-card">
+                <div class="text-purple-500 text-xl mb-1"><i class="fas fa-water"></i></div>
+                <h4 class="font-bold uppercase mb-1">Рак</h4>
+                <p class="text-gray-600">Захочется рыдать и кричать. Покушайте, и все пройдет (совет от Ксюши).</p>
+            </div>
+
+            <!-- Лев -->
+            <div class="horoscope-card">
+                <div class="text-yellow-500 text-xl mb-1"><i class="fas fa-crown"></i></div>
+                <h4 class="font-bold uppercase mb-1">Лев</h4>
+                <p class="text-gray-600">Вы сияете как Димка. Требуйте поклонения и 1000 ирисок дани.</p>
+            </div>
+
+            <!-- Дева -->
+            <div class="horoscope-card">
+                <div class="text-indigo-600 text-xl mb-1"><i class="fas fa-list-check"></i></div>
+                <h4 class="font-bold uppercase mb-1">Дева</h4>
+                <p class="text-gray-600">Проверьте баланс ирисок. Кто-то (возможно, Лиса) на них смотрит.</p>
+            </div>
+
+            <!-- Весы -->
+            <div class="horoscope-card">
+                <div class="text-teal-500 text-xl mb-1"><i class="fas fa-balance-scale"></i></div>
+                <h4 class="font-bold uppercase mb-1">Весы</h4>
+                <p class="text-gray-600">Сложный выбор дня: бан или мут? Слушайте свое сердце.</p>
+            </div>
+
+            <!-- Скорпион -->
+            <div class="horoscope-card">
+                <div class="text-red-700 text-xl mb-1"><i class="fas fa-spider"></i></div>
+                <h4 class="font-bold uppercase mb-1">Скорпион</h4>
+                <p class="text-gray-600">Ваш выход. Доставайте плетку и колоду карт. Звезды разрешают шалости.</p>
+            </div>
+
+            <!-- Стрелец -->
+            <div class="horoscope-card">
+                <div class="text-orange-500 text-xl mb-1"><i class="fas fa-bullseye"></i></div>
+                <h4 class="font-bold uppercase mb-1">Стрелец</h4>
+                <p class="text-gray-600">Вас ждет увлекательное путешествие... в бан, если будете дерзить админам.</p>
+            </div>
+
+            <!-- Козерог -->
+            <div class="horoscope-card">
+                <div class="text-gray-700 text-xl mb-1"><i class="fas fa-mountain"></i></div>
+                <h4 class="font-bold uppercase mb-1">Козерог</h4>
+                <p class="text-gray-600">Проявите упорство Максима. Развяжите этот узел проблем ловкими пальцами.</p>
+            </div>
+
+            <!-- Водолей -->
+            <div class="horoscope-card">
+                <div class="text-cyan-500 text-xl mb-1"><i class="fas fa-wind"></i></div>
+                <h4 class="font-bold uppercase mb-1">Водолей</h4>
+                <p class="text-gray-600">Гениальные идеи! Попробуйте продать воздух за ириски.</p>
+            </div>
+
+            <!-- Рыбы -->
+            <div class="horoscope-card">
+                <div class="text-blue-300 text-xl mb-1"><i class="fas fa-fish"></i></div>
+                <h4 class="font-bold uppercase mb-1">Рыбы</h4>
+                <p class="text-gray-600">Мечтайте о богатом муже за 10,000 ирисок. Визуализация работает.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white px-5 py-10 text-center">
+        <h2 class="font-serif font-bold text-2xl mb-2">THE NEXT</h2>
+        <p class="text-xs text-gray-500 mb-6">Редакция работает за еду (которую забыла съесть Ксюша)</p>
+        
+        <div class="flex justify-center gap-4 text-gray-400 mb-8">
+            <i class="fab fa-telegram text-xl"></i>
+            <i class="fab fa-instagram text-xl"></i>
+            <i class="fab fa-tiktok text-xl"></i>
+        </div>
+        
+        <p class="text-[10px] text-gray-400 uppercase tracking-widest">© 2025 Одинокие Сердца Corp.</p>
+    </footer>
+
+    <!-- Floating Scroll Button -->
+    <div class="fab" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <script>
+        // Scroll Progress Bar logic
+        window.onscroll = function() {myFunction()};
+
+        function myFunction() {
+            var winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            var height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            var scrolled = (winScroll / height) * 100;
+            document.getElementById("myBar").style.width = scrolled + "%";
+        }
+
+        function likeArticle(btn) {
+            if(btn.classList.contains('text-red-500')) {
+                btn.classList.remove('text-red-500');
+                btn.classList.add('text-gray-600');
+            } else {
+                btn.classList.remove('text-gray-600');
+                btn.classList.add('text-red-500');
+                alert("Димка уведомлен о вашем желании получить ириски!");
+            }
+        }
+    </script>
+</body>
+</html>
